@@ -8,7 +8,7 @@ on:
       - '**'
 env:
   DIR_TESTS: /tmp/tests-bad-server
-  REP_TESTS: https://github.com/Yandex-Practicum/tests-bad-server.git
+  REP_TESTS: https://git.sourcecraft.dev/practicum/tests-bad-server.git
   REPO: ${{ github.event.repository.name }}
 jobs:
   tests:
