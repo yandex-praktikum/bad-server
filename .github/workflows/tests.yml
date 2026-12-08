@@ -9,20 +9,19 @@ on:
 env:
   DIR_TESTS: /tmp/tests-bad-server
   REP_TESTS: https://git.sourcecraft.dev/practicum/tests-bad-server.git
-  REPO: ${{ github.event.repository.name }}
 jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
     - name: Set up GitHub Actions
       uses: actions/checkout@v4
-    - name: Use Node.js 18.x
+    - name: Use Node.js 22
       uses: actions/setup-node@v4
       with:
-        node-version: 18.x
+        node-version: '22.23.5'
     - name: Get testing lib
-      run: set -eu && git clone --depth 1 $REP_TESTS $DIR_TESTS
+      run: git clone --branch sprint-18-v1 --depth 1 "$REP_TESTS" "$DIR_TESTS" && git -C "$DIR_TESTS" log -1 --oneline
     - name: Start project
-      run: bash $DIR_TESTS/bin/start_project.sh
+      run: bash "$DIR_TESTS/bin/start_project.sh"
     - name: Run tests
-      run: bash $DIR_TESTS/bin/run.sh
+      run: bash "$DIR_TESTS/bin/run.sh"

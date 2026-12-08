@@ -1,14 +1,25 @@
-# Проектная работа "WebLarek. Плохой сервер.", спринт 17
+# WebLarek. Плохой сервер
 
-## Подготовка к работе
-1. Склонировать репозиторий
-2. Запустить docker
+Стартер спринта 18. Для запуска нужен Docker с Compose.
+
+## Запуск
+
+Перед первым запуском создайте файлы окружения из примеров.
+
 ```bash
-docker compose up -d
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
 ```
-3. Наполнить базу данных
-[README.md](.dump%2FREADME.md)
-4. Перейти по адресу http://localhost/ и на странице должны быть продукты.
-5. На странице http://localhost/login/ можно авторизоваться.
-6. Админка находится по адресу http://localhost/admin/
 
+Запустите MongoDB и импортируйте учебные данные.
+
+```bash
+docker compose up -d --wait mongo
+docker compose exec -T mongo mongoimport --authenticationDatabase admin -u root -p example -d weblarek -c users --jsonArray < .dump/weblarek.users.json
+docker compose exec -T mongo mongoimport --authenticationDatabase admin -u root -p example -d weblarek -c products --jsonArray < .dump/weblarek.products.json
+docker compose up -d --build
+```
+
+Откройте каталог на http://localhost/. Вход доступен на http://localhost/login/, админка — на http://localhost/admin/. Учебные учётные записи описаны в [инструкции к данным](.dump/README.md).
+
+Если порт 80 занят, задайте другой, например `BAD_SERVER_HTTP_PORT=18018 docker compose up -d`, и откройте http://localhost:18018/.
